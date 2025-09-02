@@ -54,7 +54,6 @@ import type from './types';
       <TouchableOpacity
         style={styles.listPage}
         onPress={() => 
-          //  {navigation.navigate("GoBack",{input : JSON.stringify(item,null)})}}
           
           setCurrentData(item)}
       >
