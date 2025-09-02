@@ -33,11 +33,6 @@ import type from './types';
       getApi();
     }, 10000);
   }, []);
-
-   
-
-     
-   
   const mainList = ({ item }: any) => {
     return (
       <View style={styles.mainList}>
