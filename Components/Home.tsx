@@ -6,15 +6,13 @@ import type from './types';
 
 
 
+ const Home = ({}:any) => {
 
-const Home = () => {
   const [getData, setGetData] = useState<{}[]>([]);
   const [currentData, setCurrentData] = useState<type>();
   let page = useRef<number>(1);
 
  
-
-
   const getApi = async () => {
     try {
       const request = await axios.get(
@@ -36,7 +34,10 @@ const Home = () => {
     }, 10000);
   }, []);
 
+   
 
+     
+   
   const mainList = ({ item }: any) => {
     return (
       <View style={styles.mainList}>
@@ -52,15 +53,18 @@ const Home = () => {
     return (
       <TouchableOpacity
         style={styles.listPage}
-        onPress={() => setCurrentData(item)}
+        onPress={() => 
+          //  {navigation.navigate("GoBack",{input : JSON.stringify(item,null)})}}
+          
+          setCurrentData(item)}
       >
         <Text style={styles.title}>Title : {item.title}</Text>
         <Text style={styles.author}>Author : {item.author}</Text>
-        <Text style={styles.create}>CreatedAt : {item.created_at}</Text>
+        
         <Text style={styles.url}
-        onPress={() => Linking.openURL("item.url")}>
-        {item.url}
+        onPress={() => Linking.openURL("item.url")}>URL : {item.url}
         </Text>
+        <Text style={styles.create}>Created_at : {item.created_at}</Text>
       </TouchableOpacity>
     );
   };
@@ -74,34 +78,40 @@ const Home = () => {
         
       </View>
     </View>
-  ) :
+  ) 
+  :
   
   
   (
-    <ScrollView>
+    <ScrollView style={styles.scroll}>
+   
     <View style={styles.rawJson}>
-
-      <TouchableOpacity> 
+  
+    <TouchableOpacity> 
       <Text style={styles.button} 
-      onPress={() => setCurrentData(undefined)}>
-       x
+      onPress={({}) => setCurrentData(undefined)}>
+        x
       </Text>
       </TouchableOpacity>
-      <Text style={styles.rawText}>{JSON.stringify(currentData)}</Text>
+    
+       <Text style={styles.rawText}>{JSON.stringify(currentData)}</Text>
+      
     </View>
+   
     </ScrollView>
   );
 };
-
-  
 export default Home;
+  
+
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
   mainList: {
-    backgroundColor: "#d8e0d3",
+    backgroundColor: "#b9f0c8",
+
    },
   title: {
     fontSize: 25,
@@ -113,7 +123,8 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: "700",
     color: "#283618",
-    paddingTop:8
+    paddingTop:8,
+   
   },
  create:{
   fontStyle:"italic",
@@ -124,9 +135,10 @@ const styles = StyleSheet.create({
   
 url:{
   fontStyle:"italic",
-  color: "blue" ,
+  color: "black" ,
   fontWeight:"500",
-  paddingTop:8
+  paddingTop:8,
+  textDecorationLine: 'underline',
 },
   page: {
     backgroundColor: "white",
@@ -138,30 +150,53 @@ url:{
     color: "black",
     fontSize: 18,
     fontWeight: "500",
+    
    },
   button: {
     fontSize: 40,
-    textAlign: "right",
-    margin: 10,
-    color:"red"
+    textAlign: "left",
+    margin: 2,
+    color:"red",
+     backgroundColor:"#d8e0d3",
+     
+    // borderRadius:100,
+    //  elevation: 10,
+    
+    // paddingVertical: 10,
+    // paddingHorizontal: 10
   },
   listPage: {
     borderWidth: 1,
     padding: 8,
     borderRadius: 1,
-    borderStartColor:"#a9a9a9",
+    borderStartColor:"#171717",
+    shadowColor: '#171717',
+    shadowOffset: {width: -2, height: 4},
+    shadowOpacity: 0.2,
+    shadowRadius: 3,
+    elevation:3
 
+  },
+  scroll:{
+    borderRadius:10,
+     padding:10,
+    borderColor:"#1e1e1e",
+    
+    
+    
   },
   rawJson: {
     flex: 1,
     backgroundColor: "#d8e0d3",
-    padding:10
+    padding:10,
+    justifyContent:"space-around",
+    
   },
   rawText: {
     fontSize: 20,
     fontStyle:"normal",
     fontWeight:"700",
     color:"#121211",
-    
+   
   },
 })
